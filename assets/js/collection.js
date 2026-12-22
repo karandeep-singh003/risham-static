@@ -55,7 +55,7 @@
         '<h1>' + esc(cat.name) + '</h1>' +
         '<p>' + esc(cat.desc) + '</p>' +
         '<div class="cbanner__meta"><span>' + esc(cat.origin) + '</span><span>' + n + ' styles</span><span>' + esc(cat.tagline) + '</span></div>';
-      visual = '<div class="cbanner__img arch">' + R.img(cat.cover, 'Model wearing a ' + cat.short + ' suit', { eager: true }) + '</div>';
+      visual = '<div class="cbanner__img arch">' + R.img(cat.cover, 'Model wearing a ' + cat.short + ' suit', { eager: true, sizes: '(max-width: 860px) 90vw, 480px' }) + '</div>';
     } else if (isWish) {
       document.title = 'Your Wishlist | ' + domain;
       text = crumbs('Wishlist') + '<h1>Your <em>Wishlist</em></h1><p>The suits you have saved, all in one place. Add them to your bag whenever you are ready.</p>';

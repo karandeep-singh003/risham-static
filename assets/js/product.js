@@ -38,7 +38,7 @@
       '<div class="gallery' + (multi ? '' : ' gallery--single') + '">' +
         (multi ? '<div class="gallery__thumbs">' + p.images.map((f, i) =>
           '<button class="gallery__thumb" type="button" data-thumb="' + i + '" aria-current="' + (i === 0) + '" aria-label="Show photo ' + (i + 1) + '">' + R.img(f, '') + '</button>').join('') + '</div>' : '') +
-        '<div class="gallery__main" id="gallery-main">' + R.img(p.images[0], alt, { eager: true }) +
+        '<div class="gallery__main" id="gallery-main">' + R.img(p.images[0], alt, { eager: true, sizes: '(max-width: 860px) 100vw, 640px' }) +
           (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '') + R.wishBtn(p) + '</div>' +
       '</div>' +
 
@@ -77,7 +77,8 @@
     btn.addEventListener('click', () => {
       const f = p.images[Number(btn.getAttribute('data-thumb'))];
       const thumb = R.$('img', btn);
-      main.src = thumb.src;
+      main.srcset = thumb.getAttribute('srcset');
+      main.src = thumb.getAttribute('src');
       main.style.objectPosition = thumb.style.objectPosition;
       main.alt = alt;
       R.$$('[data-thumb]', root).forEach((b) => b.setAttribute('aria-current', String(b === btn)));

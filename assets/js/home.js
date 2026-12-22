@@ -49,7 +49,7 @@
       return '<section class="trad' + (i % 2 ? ' trad--flip' : '') + '" id="' + esc(c.id) + '" aria-labelledby="h-' + esc(c.id) + '">' +
         '<div class="wrap trad__in">' +
           '<a class="trad__cover" href="' + R.catUrl(c.id) + '" data-reveal>' +
-            '<div class="trad__frame arch">' + R.img(c.cover, 'Model wearing a ' + c.short + ' suit — ' + c.tagline) + '</div>' +
+            '<div class="trad__frame arch">' + R.img(c.cover, 'Model wearing a ' + c.short + ' suit — ' + c.tagline, { sizes: '(max-width: 860px) 90vw, 520px' }) + '</div>' +
             '<span class="trad__tag">Shop ' + esc(c.short) + ' ' + R.icons.arrow + '</span>' +
           '</a>' +
           '<div class="trad__body">' +

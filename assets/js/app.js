@@ -29,9 +29,18 @@
     return p.name + ' — ' + (p.colour ? p.colour.toLowerCase() + ' ' : '') + (c ? c.short + ' ' : '') + 'suit worn by a model';
   };
 
+  /* Photos: catalog names end in .jpg; the site shows light WebP copies instead.
+     assets/images/<cat>/<name>.webp    = large (1000px) for big frames
+     assets/images/sm/<cat>/<name>.webp = small (520px) for cards, tiles, thumbs
+     The browser picks the size it needs from srcset + sizes. */
+  const webp = (file) => String(file).replace(/\.jpe?g$/i, '.webp');
+  const bigSrc = (file) => IMG + esc(webp(file));
+  const smallSrc = (file) => IMG + 'sm/' + esc(webp(file));
   function img(file, alt, o) {
     o = o || {};
-    return '<img src="' + IMG + esc(file) + '" alt="' + esc(alt || '') + '" style="object-position:' + focusOf(file) + '"' +
+    return '<img src="' + bigSrc(file) + '" srcset="' + smallSrc(file) + ' 520w, ' + bigSrc(file) + ' 1000w"' +
+      ' sizes="' + (o.sizes || '(max-width: 560px) 50vw, 360px') + '"' +
+      ' alt="' + esc(alt || '') + '" style="object-position:' + focusOf(file) + '"' +
       (o.cls ? ' class="' + o.cls + '"' : '') +
       (o.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
   }
@@ -155,7 +164,7 @@
     return '<article class="card" data-reveal' + delay + '>' +
       '<a class="card__media" href="' + productUrl(p) + '">' +
         img(p.images[0], altFor(p), { cls: 'card__img' }) +
-        (p.images[1] ? '<img class="card__img card__img--alt" alt="" data-src="' + IMG + esc(p.images[1]) + '" style="object-position:' + focusOf(p.images[1]) + '">' : '') +
+        (p.images[1] ? '<img class="card__img card__img--alt" alt="" data-src="' + smallSrc(p.images[1]) + '" style="object-position:' + focusOf(p.images[1]) + '">' : '') +
         (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '') +
       '</a>' + wishBtn(p) +
       '<div class="card__info">' +
